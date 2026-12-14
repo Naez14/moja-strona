@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+  * { margin: 0; padding: 0; }
+  body {
+    background: black;
+    overflow: hidden;
+  }
+  video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<video id="film" autoplay loop playsinline>
+  <source src="1.mov" type="video/quicktime">
+</video>
+<script>
+const film = document.getElementById("film");
+film.play().catch(() => {});
+film.addEventListener("click", () => {
+  film.muted = false;
+  film.play();
+});
+</script>
+</body>
+</html>
